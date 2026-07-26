@@ -1,0 +1,461 @@
+\documentclass[final]{beamer}
+
+% \usepackage[size=a0,orientation=portrait,scale=1.25]{beamerposter}
+\usepackage[size=a0,orientation=landscape,scale=1.25]{beamerposter}
+\usepackage{amsmath,amssymb,braket}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage[numbers]{natbib}
+\usepackage{dsfont}
+
+\bibliographystyle{apsrev4-1}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\title{The Peres--Horodecki Criterion:\\ Detecting Entanglement in Mixed Quantum States}
+\author{Michał Maszkowski\textsuperscript{1}, Mohamed Yaqub\textsuperscript{2}, Abdelrazak Sharafdin\textsuperscript{2}, Alberto López del Amo\textsuperscript{2}}
+\institute{University of Warsaw\textsuperscript{1}, Sorbonne Université\textsuperscript{2}}
+\date{}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\rhoAB}{\rho_{AB}}
+\newcommand{\PT}{T_B}
+\setbeamersize{text margin left=0.7cm}
+\setbeamersize{text margin right=0.7cm}
+
+\begin{document}
+
+\begin{frame}[t]
+
+\begin{center}
+% \veryHuge
+% \Large
+
+    {\Large \bfseries \inserttitle\par}
+    \vspace{1cm}
+
+    {\large \insertauthor\par}
+    \vspace{0.3cm}
+
+    { \insertinstitute\par}
+\end{center}
+
+\vspace{1cm}
+
+\begin{columns}[t,totalwidth=\textwidth]
+
+% =========================================================
+% Column 1
+% =========================================================
+\begin{column}{0.24\textwidth}
+
+\begin{block}{Introduction}
+\begin{itemize} 
+
+    \item Entanglement is one of the key non-classical features of quantum theory.
+    \item For pure states, entanglement is relatively easy to characterize. \item For mixed
+states, the problem is subtler.
+
+    \item \textbf{Peres--Horodecki criterion}, also called \textbf{PPT} criterion, provides a necessary condition for separability of a state. 
+    \item In many cases, the PPT criterion allows one to determine whether a state is entangled by means of a simple algebraic operation.
+
+    \item Only for systems of dimensions $2 \times 2$ or $2 \times 3$ PPT is also a sufficient condition.
+\end{itemize}
+\end{block}
+\vspace{0.5em}
+\begin{block}{Definitions}
+Let's consider a \textbf{bipartite quantum state} $\rhoAB$ shared by Alice and Bob:
+\vspace{0.5em}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\node[draw, rounded corners, minimum width=3cm, minimum height=1.4cm] (A) at (0,0) {Alice};
+\node[draw, rounded corners, minimum width=3cm, minimum height=1.4cm] (B) at (5,0) {Bob};
+\draw[thick] (A) -- node[above] {$\rho_{AB}$} (B);
+\end{tikzpicture}
+\end{center}
+% \vspace{0.5em}
+\[
+\mathcal{H}_{AB} = \mathcal{H}_A \otimes \mathcal{H}_B,
+\quad
+\rhoAB \in \mathcal{L}(\mathcal{H}_{AB}),
+\quad
+\rhoAB \geq 0,
+\quad
+\Tr(\rhoAB)=1.
+\]
+\vspace{0.2em}
+
+A \textbf{product state} is defined as:
+\[
+\rhoAB = \rho_A \otimes \rho_B,
+\]
+where $\rho_A$ corresponds to Alice's subsystem and $\rho_B$ to Bob's.
+\vspace{0.5em}
+
+A mixed bipartite state is called \textbf{separable} if it can be written as a convex combination of product states
+\[
+\rhoAB =
+\sum_i p_i \,
+\rho_A^{(i)} \otimes \rho_B^{(i)},
+\qquad
+p_i \geq 0,
+\qquad
+\sum_i p_i = 1.
+\]
+\vspace{0.5em}
+
+Otherwise, the state is \textbf{entangled}.
+\end{block}
+\vspace{0.5em}
+\begin{alertblock}{Main Question}
+
+Given a density matrix $\rho_{AB}$, how can we tell if it is separable or entangled?
+
+\end{alertblock}
+\vspace{0.5em}
+\begin{block}{Motivation}
+\begin{itemize}
+\item Entangled quantum states have a number of applications such as quantum: computation, teleportation, key distribution, sensing and metrology.
+
+\item Only entangled states can violate Bell inequalities (although not all entangled states do).
+
+\item In physical experiments it is necessary to account for uncontrolled interactions with the environment by the use of mixed rather than pure state description. 
+
+\item Thus it is essential to be able to tell if a mixed state is entangled and consequently can produce non-classical effects.
+\item In contrast to entangled states, separable states can be created separately by Alice and Bob with the use of only classical communication.
+\end{itemize}
+\end{block}
+\end{column}
+
+% =========================================================
+% Column 2
+% =========================================================
+\begin{column}{0.48\textwidth}
+\begin{minipage}[t]{\linewidth}
+\begin{columns}[t,totalwidth=\textwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Partial Transposition}
+
+Let $\rho_{AB}$ be written in a product basis:
+
+\[
+\rho_{AB}
+=
+\sum_{i,j,k,l}
+\rho_{ij,kl}
+\,
+\ket{i}\bra{k}
+\otimes
+\ket{j}\bra{l}.
+\]
+
+Then the \textbf{partial transpose} of $\rho_{AB}$ with respect to Bob is
+
+\[
+\rho_{AB}^{T_B}
+=
+\sum_{i,j,k,l}
+\rho_{ij,kl}
+\,
+\ket{i}\bra{k}
+\otimes
+\ket{l}\bra{j}
+\]
+
+or equivalently
+
+\[
+\rho_{ij,kl}
+\longmapsto
+\rho_{il,kj}.
+\]
+
+\end{block}
+\vspace*{1em}
+\begin{alertblock}{Peres--Horodecki Criterion}
+
+\[
+\rho_{AB} \text{ separable}
+\quad \Longrightarrow \quad
+\rho_{AB}^{T_B} \geq 0.
+\]
+
+Thus, if $\rho_{AB}^{T_B}$ has a negative eigenvalue, then $\rho_{AB}$ is entangled.
+
+\end{alertblock}
+\vspace*{1em}
+\begin{block}{Proof of the PPT Criterion}
+
+Suppose $\rho_{AB}$ is separable:
+
+\[
+\rho_{AB}
+=
+\sum_i p_i
+\rho_A^{(i)} \otimes \rho_B^{(i)}.
+\]
+
+Then
+
+\[
+\rho_{AB}^{T_B}
+=
+\sum_i p_i
+\rho_A^{(i)} \otimes
+\left(\rho_B^{(i)}\right)^T.
+\]
+Because density matrices are Hermitian:
+\[ \left(\rho_B^{(i)}\right)^T = \left(\rho_B^{(i)}\right)^*
+\]
+then also $ \left(\rho_B^{(i)}\right)^T $ is a nonnegative matrix with trace 1, so it can be viewed on its own as a density matrix.
+\vspace{0.5em}
+
+Thus, $\rho_{AB}^{T_B} = \sum_i p_i
+\rho_A^{(i)} \otimes
+\left(\rho_B^{(i)}\right)^T$ is a density matrix of a full system.
+Therefore
+\[
+\rho_{AB}^{T_B} \geq 0.
+\]
+\end{block}
+
+\end{column}
+
+% =========================================================
+% Column 3
+% =========================================================
+\begin{column}{0.48\textwidth}
+
+\begin{block}{Example: Bell State}
+
+Consider the maximally entangled two-qubit state
+
+\[
+\ket{\Phi^+}
+=
+\frac{1}{\sqrt{2}}
+\left(
+\ket{00}+\ket{11}
+\right).
+\]
+\vspace{0.4em}
+
+Its density matrix in the basis
+$\{\ket{00},\ket{01},\ket{10},\ket{11}\}$,
+is
+
+\[
+\rho_{\Phi^+}
+=
+\ket{\Phi^+}\bra{\Phi^+}.
+=
+\frac{1}{2}
+\begin{pmatrix}
+1 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 1
+\end{pmatrix}.
+\]
+\vspace{0.3em}
+
+After partial transposition,
+
+\[
+\rho_{\Phi^+}^{T_B}
+=
+\frac{1}{2}
+\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1
+\end{pmatrix}.
+\]
+\vspace{0.3em}
+
+Its eigenvalues are
+
+\[
+\left\{
+\frac12,\frac12,\frac12,-\frac12
+\right\}.
+\]
+\vspace{0.2em}
+
+So $\rho_{\Phi^+}^{T_B}$ is not positive semidefinite, hence
+$\rho_{\Phi^+}$ is entangled.
+
+\end{block}
+\vspace{0.2cm}
+\begin{block}{Horodecki Theorem}
+\begin{itemize}
+    
+    \item For low-dimensional bipartite systems,
+    $2 \times 2$ and $2 \times 3,$
+    the PPT condition is both necessary and sufficient:
+    \[
+    \rho_{AB} \text{ separable}
+    \quad \Longleftrightarrow \quad
+    \rho_{AB}^{T_B} \geq 0.
+    \]
+    \vspace{0.3em}
+
+    \item In higher dimensions, there exist states which are PPT but still entangled.
+    These are called \textbf{bound entangled states}.
+\end{itemize}
+\end{block}
+
+% \begin{block}{Beyond PPT}
+
+% Further topics?:
+
+% \begin{itemize}
+%     \item Positive maps
+%     \item Completely positive maps
+%     \item Entanglement witnesses
+%     \item Relation between witnesses and observables
+% \end{itemize}
+
+% An entanglement witness is an observable $W$ such that
+
+% \[
+% \Tr(W\sigma) \geq 0
+% \]
+
+% for all separable states $\sigma$, but
+
+% \[
+% \Tr(W\rho) < 0
+% \]
+
+% for at least one entangled state $\rho$.
+
+% \end{block}
+\vspace{0.2em}
+\begin{alertblock}{Take-Home Message}
+
+Partial transposition gives a simple test for entanglement.
+For $2\times2$ and $2\times3$ systems it completely characterizes separability;
+in higher dimensions it is only a necessary condition.
+
+\end{alertblock}
+
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+\begin{block}{Example: Werner state}
+    A Werner state consists of a singlet component mixed with the maximally mixed state: $W_{\psi^-} = x\ket{\psi^-}\bra{\psi^-} + (1-x)\frac{\mathds{1} \otimes \mathds{1}}{4}$. 
+    \[
+    \text{In the basis } \{\ket{00},\ket{01},\ket{10},\ket{11}\}: W_{\psi^-} = \frac{x}{2}(\ket{01}\bra{01} - \ket{01}\bra{10} - \ket{10}\bra{01} + \ket{10}\bra{10}) + (1-x)\frac{\mathds{1} \otimes \mathds{1}}{4}
+    \]
+    After partial transposition:
+    \[
+    W_{\psi^-}^{T_A} = \frac{x}{2}(\ket{01}\bra{01} - \ket{11}\bra{00} - \ket{00}\bra{11} + \ket{10}\bra{10}) + (1-x)\frac{\mathds{1} \otimes \mathds{1}}{4} = 
+    \begin{pmatrix}
+        0 & 0 & 0 & -\frac{x}{2} \\
+        0 & \frac{x}{2} & 0 & 0 \\
+        0 & 0 & \frac{x}{2} & 0 \\
+        -\frac{x}{2} & 0 & 0 & 0 \\
+    \end{pmatrix} + \frac{(1-x)}{4}\
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 \\
+        0 & 0 & 1 & 0 \\
+        0 & 0 & 0 & 1 \\
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    \frac{1-x}{4} & 0 & 0 & -\frac{x}{2} \\
+    0 & \frac{1+x}{4} & 0 & 0 \\
+    0 & 0 & \frac{1+x}{4} & 0 \\
+    -\frac{x}{2} & 0 & 0 & \frac{1-x}{4} \\
+    \end{pmatrix}.
+
+    \]
+    Its eigenvalues are:
+    $\left\{
+    \frac{1+x}{4},\frac{1-3x}{4}, \frac{1+x}{4}, \frac{1+x}{4}
+    \right\}.
+    $
+    So the PPT criterion is fulfilled when $\frac{1-3x}{4} \ge 0 \iff \frac{1}{3} \ge x$.
+\end{block}
+
+\end{minipage}
+\end{column}
+\begin{column}{0.24\textwidth}
+\begin{block}{Positive and Completely Positive maps}
+\begin{itemize}
+    \item \textbf{Positive maps}: a map $\tilde{\Lambda}:\mathcal{L}(\mathcal{H_{I}}) \rightarrow \mathcal{L}(\mathcal{H_{O}})$ is positive if it maps positive operators in $\mathcal{L}(\mathcal{H_{I}})$ to positive operators in $\mathcal{L}(\mathcal{H_{O}})$.
+
+    \item \textbf{Completely Positive maps}: a map $\tilde{\Lambda}:\mathcal{L}(\mathcal{H_{I}}) \rightarrow \mathcal{L}(\mathcal{H_{O}})$ is completely positive if the induced map $\tilde{\Lambda}_n =\tilde{\Lambda} \otimes \tilde{I}_n$ is positive for all $n$. (Here $\tilde{I}$ is the Identity map)
+\end{itemize}
+    
+\end{block}
+%\vspace{0.4cm}
+\begin{block}{Entanglement Witness}
+For any entangled state $\rho$, one can always find some hermitian operator $W$ such that its expectation value is:
+\begin{itemize}
+    \item Negative for the entangled state considered, $\rho$.
+    \item Positive for any separable state $\sigma$.
+\end{itemize}
+\[
+Tr(W\rho) <0 \text{ and } Tr(W\sigma) \ge 0
+\]
+It follows from the fact that the set of separable states is both closed and convex.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.35\linewidth]{witness.png}
+    \caption{Entanglement witness $W$ separating the entangled state $\rho$ from the convex and closed set of separable states. \cite{Shen_2020}}
+    \label{fig:placeholder}
+\end{figure}
+\end{block}
+%\vspace{0.4cm}
+\begin{block}{From Entanglement Witness to Positive maps}
+\begin{enumerate}
+\item Since a tensor product of rank-1 projectors can be seen as a separable state, then by linearity, for any projectors $P$ and $Q$:
+    \[
+Tr(W P \otimes Q) \ge 0
+\]
+
+
+\item There exists a one to one correspondence between linear maps and operators given by the \textbf{Choi-Jamiołkowski isomorphism}:
+    
+    \[
+S(\tilde{\Lambda}) = \sum_i E_i^\dagger \otimes \tilde{\Lambda}(E_i) \text{ where } \{E_i\}_i \text{ is an ONB in } \mathcal{L}(\mathcal{H_I})
+\]
+
+\item $\tilde{\Lambda}$ is positive $\Longleftrightarrow S(\tilde{\Lambda}) =  S(\tilde{\Lambda})^\dagger \text{ and } Tr(S(\tilde{\Lambda}) P \otimes Q) \ge 0$ 
+\end{enumerate}
+It follows from 1,2 and 3 that there exists a one to one correspondence between entanglement witnesses and positive linear maps.
+\end{block}
+%\vspace{0.4cm}
+\begin{block}{Necessary and sufficient condition for separability}
+The entanglement witness condition can be written in terms of linear maps:
+\begin{gather*}
+\text{Tr}(S(\tilde{\Lambda}) P \otimes Q) \ge 0 \equiv \text{Tr}[P_0(\tilde{I} \otimes \tilde{\Lambda}\rho)] \ge 0 \\[1ex]
+\text{where } P_0 = \frac{1}{d}\sum_{ij}P_{ji} \otimes P_{ji} \text{, } P_{ij}e_l = \delta_{jl}e_i \text{ and } \{e_k\}_k \text{ a basis of } \mathcal{H_I}
+\end{gather*} 
+
+\textbf{Theorem}: Let $\rho \in \mathcal{L}(\mathcal{H_{I}}\otimes\mathcal{H_{O}})$. Then $\rho$ is separable iff for any positive
+map $\tilde{\Lambda} : \mathcal{L}(\mathcal{H_{O}}) \rightarrow \mathcal{L}(\mathcal{H_{I}})$ the operator $(\tilde{I} \otimes \tilde{\Lambda})\rho$ is positive.
+\end{block}
+\end{column}
+\end{columns}
+
+\vfill
+
+\begin{block}{References}
+% \bibliographystyle{plain}
+\small
+\nocite{*}
+\bibliography{references}
+\end{block}
+
+\end{frame}
+
+\end{document}
